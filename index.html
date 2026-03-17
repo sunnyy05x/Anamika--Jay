@@ -238,6 +238,45 @@
       transition: transform 0.4s;
     }
 
+    /* ===== THE BRIDE SECTION ===== */
+    .bride-section {
+      position: relative; z-index: 2;
+      padding: 6rem 2rem 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      perspective: 1200px;
+    }
+    .bride-container {
+      position: relative;
+      max-width: 450px; width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+    .bride-inner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 8px solid rgba(255,248,238,0.1);
+      box-shadow: 
+        0 30px 60px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(212,168,67,0.3);
+      transform-style: preserve-3d;
+    }
+    .bride-inner img {
+      width: 100%; display: block;
+      transform: scale(1.05);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .bride-container:hover .bride-inner img {
+      transform: scale(1) translateZ(10px);
+    }
+    .bride-caption {
+      margin-top: 2rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(212,168,67,0.3);
+    }
+
     /* Reflection under card */
     .card-reflection {
       max-width: 950px; width: 100%;
@@ -491,6 +530,18 @@
     </div>
   </section>
 
+  <!-- THE BRIDE SECTION -->
+  <section class="bride-section" id="bride">
+    <p class="section-label">• The Bride •</p>
+    <div class="bride-container" id="bride3d">
+      <div class="card-glow"></div>
+      <div class="bride-inner">
+        <img src="bride.jpg" alt="The Bride - Anamika Singh" />
+      </div>
+    </div>
+    <h2 class="bride-caption">Anamika Singh</h2>
+  </section>
+
   <!-- 3D INVITATION CARD -->
   <section class="card-section" id="card">
 
@@ -626,6 +677,25 @@
       const rotateY = dx * 12;
       card3d.style.transform =
         `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+    });
+
+    // === Bride Card Tilt on Mouse Move ===
+    const bride3d = document.getElementById('bride3d');
+    const brideSection = document.querySelector('.bride-section');
+
+    brideSection.addEventListener('mousemove', (e) => {
+      const rect = bride3d.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+      const rotateX = -dy * 15;
+      const rotateY = dx * 15;
+      bride3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+    });
+
+    brideSection.addEventListener('mouseleave', () => {
+      bride3d.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
     });
 
     cardSection.addEventListener('mouseleave', () => {
