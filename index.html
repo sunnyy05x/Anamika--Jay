@@ -3,66 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anamika Singh & Jay Prakash — Wedding Invitation</title>
-  <meta name="description" content="You are cordially invited to the wedding of Anamika Singh & Jay Prakash. May 1-3, 2026 at Hirpur, Jandaha, Vaishali." />
+  <title>Anamika Singh & Jay Prakash — Wedding Invitation | शादी का निमंत्रण</title>
+  <meta name="description" content="You are cordially invited to the wedding of Anamika Singh & Jay Prakash. May 1-3, 2026. Hirpur, Jandaha, Vaishali, Bihar." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
     :root {
-      --gold: #D4A843;
-      --gold-light: #F5D98E;
-      --maroon: #8B1A2B;
-      --orange: #E8742A;
-      --turquoise: #2AA5A0;
-      --cream: #FFF8EE;
-      --deep-bg: #0D0508;
+      --sindoor: #E23D28;
+      --turmeric: #F5B630;
+      --mango-green: #3A7D44;
+      --marigold: #F28C28;
+      --deep-maroon: #6B0F1A;
+      --paan-green: #2E6B3A;
+      --cream: #FFF8ED;
+      --clay: #C4713B;
+      --dark-wood: #2A1506;
+      --gold-leaf: #C9A94E;
+      --border-art: #8B2500;
     }
+
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Outfit', sans-serif;
-      background: var(--deep-bg);
-      color: var(--cream);
+      background: var(--cream);
+      color: var(--dark-wood);
       overflow-x: hidden;
       min-height: 100vh;
-      perspective: 1200px;
     }
 
-    /* ===== AMBIENT BACKGROUND ===== */
-    .ambient-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    /* ===== MADHUBANI BORDER PATTERNS (SVG-based) ===== */
+    .madhubani-top, .madhubani-bottom {
+      width: 100%;
+      height: 60px;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .madhubani-top {
+      background: linear-gradient(to right,
+        var(--sindoor) 0%, var(--sindoor) 8%,
+        var(--turmeric) 8%, var(--turmeric) 16%,
+        var(--mango-green) 16%, var(--mango-green) 24%,
+        var(--marigold) 24%, var(--marigold) 32%,
+        var(--sindoor) 32%, var(--sindoor) 40%,
+        var(--turmeric) 40%, var(--turmeric) 48%,
+        var(--mango-green) 48%, var(--mango-green) 56%,
+        var(--marigold) 56%, var(--marigold) 64%,
+        var(--sindoor) 64%, var(--sindoor) 72%,
+        var(--turmeric) 72%, var(--turmeric) 80%,
+        var(--mango-green) 80%, var(--mango-green) 88%,
+        var(--marigold) 88%, var(--marigold) 100%
+      );
+    }
+    .madhubani-top::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 20px;
+      background:
+        repeating-linear-gradient(90deg,
+          transparent 0px, transparent 20px,
+          var(--dark-wood) 20px, var(--dark-wood) 22px
+        ),
+        linear-gradient(to bottom, rgba(0,0,0,0.15), transparent);
+    }
+
+    /* ===== MANGO LEAF TORAN ===== */
+    .toran-bar {
+      width: 100%; padding: 0;
+      display: flex; justify-content: center;
+      background: var(--dark-wood);
+      position: relative;
+      overflow: hidden;
+      height: 50px;
+    }
+    .toran-bar .leaf-string {
+      display: flex; gap: 0;
+      align-items: flex-end;
+      animation: toranSway 4s ease-in-out infinite alternate;
+    }
+    .toran-bar .leaf {
+      font-size: 1.8rem;
+      transform-origin: top center;
+      animation: leafSway 3s ease-in-out infinite alternate;
+    }
+    .toran-bar .leaf:nth-child(odd) { animation-delay: -1s; }
+    @keyframes toranSway {
+      0% { transform: rotate(-1deg); }
+      100% { transform: rotate(1deg); }
+    }
+    @keyframes leafSway {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    /* ===== FLOATING DIYAS ===== */
+    .floating-diyas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
       overflow: hidden;
     }
-    .ambient-bg .orb {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15;
-      animation: orbFloat 20s ease-in-out infinite alternate;
+    .diya-float {
+      position: absolute; opacity: 0;
+      animation: diyaFloat linear infinite;
     }
-    .ambient-bg .orb:nth-child(1) { width: 500px; height: 500px; background: var(--maroon); top: -15%; left: -10%; animation-delay: 0s; }
-    .ambient-bg .orb:nth-child(2) { width: 400px; height: 400px; background: var(--gold); top: 30%; right: -10%; animation-delay: -5s; }
-    .ambient-bg .orb:nth-child(3) { width: 350px; height: 350px; background: var(--turquoise); bottom: -10%; left: 20%; animation-delay: -10s; }
-    .ambient-bg .orb:nth-child(4) { width: 300px; height: 300px; background: var(--orange); top: 60%; left: 50%; animation-delay: -15s; }
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(50px, -30px) scale(1.1); }
-      66% { transform: translate(-30px, 40px) scale(0.9); }
-      100% { transform: translate(20px, -20px) scale(1.05); }
+    @keyframes diyaFloat {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      5%   { opacity: 0.7; }
+      50%  { opacity: 0.9; }
+      95%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(15deg); opacity: 0; }
     }
 
-    /* ===== FLOATING PETALS ===== */
-    .petals { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    .petal {
-      position: absolute; font-size: 1.2rem; opacity: 0;
-      animation: petalFall linear infinite;
-    }
-    @keyframes petalFall {
-      0%   { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
-      10%  { opacity: 0.8; }
-      90%  { opacity: 0.6; }
-      100% { transform: translateY(105vh) rotate(720deg) translateX(80px); opacity: 0; }
-    }
-
-    /* ===== HERO ===== */
+    /* ===== HERO — MANDAP STYLE ===== */
     .hero {
       position: relative; z-index: 2;
       min-height: 100vh;
@@ -70,263 +126,311 @@
       align-items: center; justify-content: center;
       text-align: center;
       padding: 2rem;
-      transform-style: preserve-3d;
-    }
-    .hero-content {
-      transform-style: preserve-3d;
-      animation: heroEntrance 1.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-      opacity: 0;
-    }
-    @keyframes heroEntrance {
-      0%   { opacity: 0; transform: translateZ(-200px) rotateX(15deg) translateY(40px); }
-      100% { opacity: 1; transform: translateZ(0) rotateX(0) translateY(0); }
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(242,140,40,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse at 30% 30%, rgba(226,61,40,0.06) 0%, transparent 50%),
+        var(--cream);
+      overflow: hidden;
     }
 
-    .mandala {
-      width: 120px; height: 120px; margin: 0 auto 1.5rem;
-      border: 2px solid rgba(212,168,67,0.3);
+    /* Madhubani-style corner art */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      width: 250px; height: 250px;
+      border: 4px solid var(--sindoor);
+      border-radius: 50%;
+      opacity: 0.12;
+    }
+    .hero::before { top: -80px; left: -80px;
+      box-shadow: 40px 40px 0 0 var(--turmeric), 80px 80px 0 0 var(--mango-green);
+    }
+    .hero::after { bottom: -80px; right: -80px;
+      box-shadow: -40px -40px 0 0 var(--turmeric), -80px -80px 0 0 var(--mango-green);
+    }
+
+    .hero-content {
+      animation: heroReveal 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      opacity: 0;
+    }
+    @keyframes heroReveal {
+      0%   { opacity: 0; transform: translateY(40px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .om-mandala {
+      width: 100px; height: 100px;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--sindoor);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       font-size: 2.5rem;
-      animation: mandalaSpin 30s linear infinite;
-      box-shadow: 0 0 40px rgba(212,168,67,0.15), inset 0 0 30px rgba(212,168,67,0.08);
+      position: relative;
+      animation: mandalaGlow 3s ease-in-out infinite;
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--turmeric),
+                  0 0 0 15px var(--cream), 0 0 0 18px var(--mango-green);
     }
-    @keyframes mandalaSpin { to { transform: rotate(360deg); } }
+    @keyframes mandalaGlow {
+      0%,100% { box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--turmeric), 0 0 0 15px var(--cream), 0 0 0 18px var(--mango-green), 0 0 20px rgba(226,61,40,0.1); }
+      50%     { box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--turmeric), 0 0 0 15px var(--cream), 0 0 0 18px var(--mango-green), 0 0 40px rgba(242,140,40,0.2); }
+    }
+
+    .hindi-blessing {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.3rem;
+      color: var(--sindoor);
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
+      animation: fadeSlideUp 1s 0.2s both;
+    }
 
     .subtitle-top {
-      font-weight: 300; font-size: 0.95rem;
-      letter-spacing: 8px; text-transform: uppercase;
-      color: var(--gold-light); margin-bottom: 1.2rem;
-      animation: fadeSlideUp 1s 0.3s both;
+      font-weight: 300; font-size: 0.85rem;
+      letter-spacing: 6px; text-transform: uppercase;
+      color: var(--deep-maroon);
+      margin-bottom: 1rem;
+      animation: fadeSlideUp 1s 0.4s both;
     }
+
     .couple-names {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3rem, 9vw, 7rem);
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), #C9883A, var(--gold-light));
-      background-size: 300% 300%;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 4s ease-in-out infinite, fadeSlideUp 1s 0.5s both;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      color: var(--deep-maroon);
       line-height: 1.15;
-      filter: drop-shadow(0 0 30px rgba(212,168,67,0.25));
+      position: relative;
+      animation: fadeSlideUp 1s 0.5s both;
     }
     .couple-names .amp {
-      display: block; font-size: 0.45em;
-      -webkit-text-fill-color: var(--gold-light);
-      opacity: 0.7;
+      display: block; font-size: 0.4em;
+      color: var(--sindoor);
     }
-    @keyframes shimmer {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+
+    .couple-hindi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.6rem;
+      color: var(--clay);
+      margin-top: 0.5rem;
+      animation: fadeSlideUp 1s 0.65s both;
     }
+
+    .wedding-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--dark-wood); opacity: 0.5;
+      margin: 1.2rem 0 2rem;
+      animation: fadeSlideUp 1s 0.8s both;
+    }
+
+    .date-rangoli {
+      display: flex; align-items: center; gap: 1rem;
+      flex-wrap: wrap; justify-content: center;
+      margin-bottom: 1.5rem;
+      animation: fadeSlideUp 1s 1s both;
+    }
+    .date-chip {
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      border: 2px solid var(--sindoor);
+      background: rgba(226,61,40,0.06);
+      color: var(--deep-maroon);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: default;
+      position: relative;
+    }
+    .date-chip:hover {
+      background: var(--sindoor);
+      color: var(--cream);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(226,61,40,0.25);
+    }
+
+    .venue-hero-text {
+      font-size: 0.85rem; letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--clay); opacity: 0.6;
+      animation: fadeSlideUp 1s 1.2s both;
+      margin-bottom: 2rem;
+    }
+
+    .scroll-diya {
+      font-size: 2rem;
+      animation: diyaBounce 2s ease-in-out infinite;
+    }
+    @keyframes diyaBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(10px); }
+    }
+
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(25px); }
+      from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .wedding-label {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem; letter-spacing: 5px;
-      text-transform: uppercase; color: var(--cream); opacity: 0.6;
-      margin: 1rem 0 2rem;
-      animation: fadeSlideUp 1s 0.7s both;
+    /* ===== ARIPAN DIVIDER (Bihar Rangoli) ===== */
+    .aripan-divider {
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+      color: var(--sindoor);
+      opacity: 0.4;
+      position: relative;
+      z-index: 2;
+    }
+    .aripan-divider::before, .aripan-divider::after {
+      content: '';
+      position: absolute; top: 50%;
+      width: calc(50% - 80px);
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--sindoor), transparent);
+      opacity: 0.3;
+    }
+    .aripan-divider::before { left: 0; }
+    .aripan-divider::after  { right: 0; }
+
+    /* ===== BRIDE SECTION ===== */
+    .bride-section {
+      position: relative; z-index: 2;
+      padding: 4rem 2rem 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      perspective: 1200px;
+      background:
+        radial-gradient(ellipse at center, rgba(242,140,40,0.05), transparent 60%);
     }
 
-    .date-pills {
-      display: flex; align-items: center; gap: 0.8rem;
-      flex-wrap: wrap; justify-content: center;
-      margin-bottom: 1.5rem;
-      animation: fadeSlideUp 1s 0.9s both;
+    .bride-frame {
+      position: relative;
+      max-width: 400px; width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
     }
-    .date-pill {
-      padding: 0.6rem 1.8rem; border-radius: 40px;
-      font-family: 'Playfair Display', serif; font-size: 1rem;
-      border: 1px solid rgba(212,168,67,0.3);
-      background: rgba(212,168,67,0.08);
-      backdrop-filter: blur(15px);
-      color: var(--gold-light);
-      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-      cursor: default;
+    .bride-frame-border {
+      position: absolute; inset: -16px;
+      border: 4px solid var(--sindoor);
+      border-radius: 20px;
+      box-shadow: 0 0 0 8px var(--cream), 0 0 0 12px var(--turmeric);
+      z-index: -1;
+      pointer-events: none;
     }
-    .date-pill:hover {
-      transform: translateY(-4px) scale(1.05);
-      box-shadow: 0 15px 30px rgba(212,168,67,0.15);
-      border-color: var(--gold);
-      background: rgba(212,168,67,0.15);
+    .bride-frame-border::before {
+      content: '🌺'; position: absolute; top: -14px; left: 50%;
+      transform: translateX(-50%); font-size: 1.5rem;
+      background: var(--cream); padding: 0 8px;
     }
-
-    .venue-hero {
-      font-size: 0.9rem; letter-spacing: 3px;
-      text-transform: uppercase; color: rgba(255,248,238,0.4);
-      animation: fadeSlideUp 1s 1.1s both;
-      margin-bottom: 3rem;
+    .bride-frame-border::after {
+      content: '🪷'; position: absolute; bottom: -14px; left: 50%;
+      transform: translateX(-50%); font-size: 1.5rem;
+      background: var(--cream); padding: 0 8px;
     }
-
-    .scroll-arrow {
-      animation: arrowBounce 2.5s ease-in-out infinite;
-      font-size: 2rem; color: var(--gold); opacity: 0.5;
+    .bride-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(42,21,6,0.2);
     }
-    @keyframes arrowBounce {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
-      50%      { transform: translateY(12px) scale(1.1); opacity: 1; }
+    .bride-img-wrap img {
+      width: 100%; display: block;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .bride-frame:hover .bride-img-wrap img {
+      transform: scale(1.03);
+    }
+    .bride-name-label {
+      margin-top: 2.5rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--deep-maroon);
+    }
+    .bride-name-hindi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.2rem;
+      color: var(--sindoor);
+      opacity: 0.7;
     }
 
     /* ===== 3D INVITATION CARD ===== */
     .card-section {
       position: relative; z-index: 2;
-      padding: 6rem 2rem;
+      padding: 4rem 2rem;
       display: flex; flex-direction: column; align-items: center;
       perspective: 1500px;
     }
     .section-label {
-      font-weight: 300; font-size: 0.8rem;
+      font-weight: 300; font-size: 0.75rem;
       letter-spacing: 6px; text-transform: uppercase;
-      color: var(--gold); opacity: 0.5;
+      color: var(--sindoor); opacity: 0.5;
       margin-bottom: 0.5rem;
-    }
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 4vw, 2.5rem);
-      color: var(--gold);
-      text-align: center; margin-bottom: 3rem;
     }
 
     .card-3d-container {
       position: relative;
-      max-width: 950px; width: 100%;
+      max-width: 900px; width: 100%;
       transform-style: preserve-3d;
       transition: transform 0.15s ease-out;
     }
-    .card-3d-container .card-glow {
-      position: absolute; inset: -30px;
-      background: radial-gradient(ellipse at center, rgba(212,168,67,0.12) 0%, transparent 70%);
-      border-radius: 30px; z-index: -1;
-      animation: glowPulse 4s ease-in-out infinite;
-    }
-    @keyframes glowPulse {
-      0%,100% { opacity: 0.5; transform: scale(1); }
-      50%     { opacity: 1; transform: scale(1.03); }
-    }
-
     .card-3d-inner {
       position: relative;
-      border-radius: 20px;
+      border-radius: 16px;
       overflow: hidden;
+      border: 5px solid var(--turmeric);
       box-shadow:
-        0 2px 4px rgba(0,0,0,0.1),
-        0 5px 15px rgba(0,0,0,0.2),
-        0 15px 40px rgba(0,0,0,0.3),
-        0 30px 80px rgba(0,0,0,0.4),
-        0 0 0 1px rgba(212,168,67,0.2);
+        0 0 0 2px var(--sindoor),
+        0 5px 15px rgba(42,21,6,0.15),
+        0 20px 50px rgba(42,21,6,0.2),
+        0 40px 80px rgba(42,21,6,0.1);
       transform-style: preserve-3d;
       transition: box-shadow 0.4s;
     }
     .card-3d-container:hover .card-3d-inner {
       box-shadow:
-        0 2px 4px rgba(0,0,0,0.1),
-        0 5px 15px rgba(0,0,0,0.2),
-        0 20px 50px rgba(0,0,0,0.35),
-        0 50px 120px rgba(0,0,0,0.5),
-        0 0 0 1px rgba(212,168,67,0.4),
-        0 0 80px rgba(212,168,67,0.08);
+        0 0 0 2px var(--sindoor),
+        0 10px 20px rgba(42,21,6,0.15),
+        0 30px 60px rgba(42,21,6,0.2),
+        0 50px 100px rgba(42,21,6,0.15);
     }
-
     .card-3d-inner img {
       width: 100%; display: block;
-      transform: translateZ(30px);
+      transform: translateZ(20px);
       transition: transform 0.4s;
     }
 
-    /* ===== THE BRIDE SECTION ===== */
-    .bride-section {
-      position: relative; z-index: 2;
-      padding: 6rem 2rem 2rem;
-      display: flex; flex-direction: column; align-items: center;
-      perspective: 1200px;
-    }
-    .bride-container {
-      position: relative;
-      max-width: 450px; width: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
-    }
-    .bride-inner {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 8px solid rgba(255,248,238,0.1);
-      box-shadow: 
-        0 30px 60px rgba(0,0,0,0.4),
-        0 0 0 1px rgba(212,168,67,0.3);
-      transform-style: preserve-3d;
-    }
-    .bride-inner img {
-      width: 100%; display: block;
-      transform: scale(1.05);
-      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .bride-container:hover .bride-inner img {
-      transform: scale(1) translateZ(10px);
-    }
-    .bride-caption {
-      margin-top: 2rem;
-      font-family: 'Great Vibes', cursive;
-      font-size: 3rem;
-      color: var(--gold);
-      text-shadow: 0 0 20px rgba(212,168,67,0.3);
-    }
-
-    /* Reflection under card */
-    .card-reflection {
-      max-width: 950px; width: 100%;
-      height: 150px; margin-top: -2px;
-      background: linear-gradient(to bottom, rgba(212,168,67,0.04), transparent);
-      border-radius: 0 0 20px 20px;
-      transform: scaleY(-0.3) rotateX(15deg);
-      filter: blur(8px);
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    /* ===== FLOATING DECORATIONS ===== */
-    .float-decor {
-      position: absolute; z-index: 3;
-      font-size: 2rem;
-      pointer-events: none;
-      animation: floatDecor 6s ease-in-out infinite;
-      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
-    }
-    @keyframes floatDecor {
-      0%,100% { transform: translateY(0) rotate(0deg); }
-      25%     { transform: translateY(-15px) rotate(5deg); }
-      75%     { transform: translateY(10px) rotate(-3deg); }
-    }
-    .fd-1 { top: 10%; left: 5%; animation-delay: 0s; font-size: 2.5rem; }
-    .fd-2 { top: 20%; right: 8%; animation-delay: -1.5s; font-size: 1.8rem; }
-    .fd-3 { bottom: 15%; left: 10%; animation-delay: -3s; font-size: 2rem; }
-    .fd-4 { bottom: 25%; right: 5%; animation-delay: -4.5s; font-size: 2.2rem; }
-    .fd-5 { top: 50%; left: 3%; animation-delay: -2s; }
-    .fd-6 { top: 40%; right: 3%; animation-delay: -3.5s; }
-
-    /* ===== 3D TIMELINE ===== */
+    /* ===== BIHAR EVENTS TIMELINE ===== */
     .timeline-section {
       position: relative; z-index: 2;
-      padding: 5rem 2rem;
+      padding: 4rem 2rem;
       max-width: 1100px; margin: 0 auto;
       perspective: 1000px;
     }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--deep-maroon);
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+    .section-heading-hindi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--sindoor);
+      opacity: 0.6;
+      margin-bottom: 2.5rem;
+    }
 
     .timeline-3d {
-      position: relative;
-      padding: 2rem 0;
+      position: relative; padding: 2rem 0;
     }
     .timeline-3d::before {
       content: ''; position: absolute;
       left: 50%; top: 0; bottom: 0; width: 3px;
-      background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), var(--gold), transparent);
+      background: repeating-linear-gradient(to bottom,
+        var(--sindoor) 0px, var(--sindoor) 15px,
+        var(--turmeric) 15px, var(--turmeric) 30px,
+        var(--mango-green) 30px, var(--mango-green) 45px
+      );
       transform: translateX(-50%);
-      box-shadow: 0 0 15px rgba(212,168,67,0.3);
     }
 
     .tl-item {
@@ -338,11 +442,11 @@
     }
     .tl-item:nth-child(odd) {
       left: 0; text-align: right;
-      transform: translateX(-50px) rotateY(15deg);
+      transform: translateX(-40px) rotateY(10deg);
     }
     .tl-item:nth-child(even) {
       left: 50%; text-align: left;
-      transform: translateX(50px) rotateY(-15deg);
+      transform: translateX(40px) rotateY(-10deg);
     }
     .tl-item.visible {
       opacity: 1;
@@ -351,319 +455,384 @@
 
     .tl-dot {
       position: absolute; top: 2rem;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: var(--gold);
-      border: 3px solid var(--deep-bg);
-      box-shadow: 0 0 20px rgba(212,168,67,0.5), 0 0 40px rgba(212,168,67,0.2);
+      width: 20px; height: 20px; border-radius: 50%;
       z-index: 2;
-      animation: dotPulse 3s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      background: var(--cream);
+      border: 3px solid var(--sindoor);
+      box-shadow: 0 0 0 4px var(--cream), 0 0 0 6px var(--turmeric);
     }
-    @keyframes dotPulse {
-      0%,100% { box-shadow: 0 0 20px rgba(212,168,67,0.5); }
-      50%     { box-shadow: 0 0 30px rgba(212,168,67,0.8), 0 0 60px rgba(212,168,67,0.3); }
-    }
-    .tl-item:nth-child(odd) .tl-dot { right: -9px; }
-    .tl-item:nth-child(even) .tl-dot { left: -9px; }
+    .tl-item:nth-child(odd) .tl-dot { right: -10px; }
+    .tl-item:nth-child(even) .tl-dot { left: -10px; }
 
     .tl-card {
-      background: linear-gradient(145deg, rgba(255,248,238,0.06), rgba(212,168,67,0.04));
-      border: 1px solid rgba(212,168,67,0.12);
-      border-radius: 18px;
-      padding: 1.5rem 1.8rem;
-      backdrop-filter: blur(20px);
-      transform-style: preserve-3d;
+      background: var(--cream);
+      border: 2px solid rgba(226,61,40,0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative; overflow: hidden;
       transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(42,21,6,0.06);
     }
     .tl-card::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(212,168,67,0.05) 0%, transparent 50%);
-      opacity: 0; transition: opacity 0.4s;
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 4px;
     }
-    .tl-card:hover::before { opacity: 1; }
     .tl-card:hover {
-      transform: translateZ(20px) scale(1.02);
-      border-color: rgba(212,168,67,0.35);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(212,168,67,0.08);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(42,21,6,0.12);
+      border-color: var(--sindoor);
     }
 
-    .day-tag {
+    .day-ribbon {
       display: inline-block; padding: 0.3rem 1rem;
       border-radius: 20px; font-size: 0.7rem;
-      font-weight: 600; letter-spacing: 2px;
-      text-transform: uppercase; margin-bottom: 0.75rem;
+      font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 0.6rem;
     }
-    .tag-1 { background: rgba(42,165,160,0.15); color: #6BEBE5; border: 1px solid rgba(42,165,160,0.25); }
-    .tag-2 { background: rgba(232,116,42,0.15); color: #F5B07B; border: 1px solid rgba(232,116,42,0.25); }
-    .tag-3 { background: rgba(139,26,43,0.25); color: #F5A0A0; border: 1px solid rgba(139,26,43,0.35); }
+    .ribbon-1 {
+      background: rgba(58,125,68,0.1);
+      color: var(--mango-green);
+      border: 1.5px solid rgba(58,125,68,0.25);
+    }
+    .ribbon-2 {
+      background: rgba(242,140,40,0.1);
+      color: var(--marigold);
+      border: 1.5px solid rgba(242,140,40,0.25);
+    }
+    .ribbon-3 {
+      background: rgba(226,61,40,0.1);
+      color: var(--sindoor);
+      border: 1.5px solid rgba(226,61,40,0.25);
+    }
 
     .tl-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.15rem; color: var(--gold-light);
-      margin-bottom: 0.3rem;
+      font-size: 1.1rem;
+      color: var(--deep-maroon);
+      margin-bottom: 0.25rem;
     }
     .tl-card .tl-time {
-      font-size: 0.8rem; color: var(--gold); opacity: 0.6;
-      margin-bottom: 0.5rem; font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--clay);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
     }
     .tl-card p {
-      font-size: 0.88rem; line-height: 1.65;
-      color: rgba(255,248,238,0.55); font-weight: 300;
+      font-size: 0.85rem; line-height: 1.6;
+      color: var(--dark-wood); opacity: 0.6;
+      font-weight: 300;
     }
 
-    /* ===== VENUE 3D CARD ===== */
+    /* Day top borders */
+    .tl-item:nth-child(-n+3) .tl-card::before { background: var(--mango-green); }
+    .tl-item:nth-child(n+4):nth-child(-n+6) .tl-card::before { background: var(--marigold); }
+    .tl-item:nth-child(n+7) .tl-card::before { background: var(--sindoor); }
+
+    /* ===== VENUE — MATKA STYLE ===== */
     .venue-section {
       position: relative; z-index: 2;
-      text-align: center; padding: 4rem 2rem;
-      perspective: 800px;
+      text-align: center;
+      padding: 4rem 2rem;
     }
-    .venue-card {
+    .venue-matka {
       display: inline-block;
-      padding: 3rem 4rem;
-      background: linear-gradient(145deg, rgba(212,168,67,0.08), rgba(139,26,43,0.08));
-      border: 1px solid rgba(212,168,67,0.15);
-      border-radius: 24px;
-      backdrop-filter: blur(20px);
-      transform-style: preserve-3d;
-      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s;
+      padding: 2.5rem 3.5rem;
+      background: var(--cream);
+      border: 3px solid var(--sindoor);
+      border-radius: 30px;
+      position: relative;
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--turmeric),
+                  0 10px 30px rgba(42,21,6,0.1);
+      transition: all 0.4s;
     }
-    .venue-card:hover {
-      transform: rotateX(5deg) rotateY(-5deg) translateZ(20px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.3), 0 0 40px rgba(212,168,67,0.08);
-    }
-    .venue-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-    .venue-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem; color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-    .venue-card p {
-      color: rgba(255,248,238,0.5);
-      font-weight: 300; font-size: 1rem; letter-spacing: 2px;
-    }
-    .venue-card .map-hint {
-      margin-top: 1rem; font-size: 0.8rem;
-      color: rgba(212,168,67,0.4);
+    .venue-matka:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--turmeric),
+                  0 20px 50px rgba(42,21,6,0.15);
     }
 
-    /* ===== FOOTER ===== */
-    .footer-3d {
+    /* Corner decorations */
+    .venue-matka::before { content: '🌺'; position: absolute; top: -12px; left: -12px; font-size: 1.4rem; }
+    .venue-matka::after  { content: '🌺'; position: absolute; top: -12px; right: -12px; font-size: 1.4rem; }
+
+    .venue-emoji { font-size: 2rem; margin-bottom: 0.8rem; }
+    .venue-matka h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--deep-maroon);
+      margin-bottom: 0.3rem;
+    }
+    .venue-matka .venue-hindi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1rem; color: var(--sindoor);
+      margin-bottom: 0.5rem;
+    }
+    .venue-matka p {
+      color: var(--clay);
+      font-weight: 300; font-size: 0.95rem;
+      letter-spacing: 2px;
+    }
+    .venue-matka .state {
+      margin-top: 0.6rem; font-size: 0.8rem;
+      color: var(--mango-green); opacity: 0.7;
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+
+    /* ===== FOOTER — BIHAR  ===== */
+    .footer-bihar {
       position: relative; z-index: 2;
-      text-align: center; padding: 3rem 2rem;
-      border-top: 1px solid rgba(212,168,67,0.08);
-      margin-top: 2rem;
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark-wood);
+      color: var(--cream);
     }
-    .footer-3d .closing {
+    .footer-bihar .closing {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.2rem;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 2rem;
+      color: var(--turmeric);
     }
-    .footer-3d .small {
-      font-size: 0.75rem;
-      color: rgba(255,248,238,0.25);
-      margin-top: 0.5rem; letter-spacing: 2px;
+    .footer-bihar .closing-hindi {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1rem;
+      color: var(--marigold);
+      opacity: 0.7;
+      margin-top: 0.3rem;
+    }
+    .footer-bihar .small {
+      font-size: 0.7rem;
+      color: rgba(255,248,237,0.3);
+      margin-top: 0.8rem; letter-spacing: 2px;
+    }
+
+    .madhubani-footer-strip {
+      height: 8px;
+      background: repeating-linear-gradient(90deg,
+        var(--sindoor) 0px, var(--sindoor) 30px,
+        var(--turmeric) 30px, var(--turmeric) 60px,
+        var(--mango-green) 60px, var(--mango-green) 90px,
+        var(--marigold) 90px, var(--marigold) 120px
+      );
     }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
       .timeline-3d::before { left: 20px; }
-      .tl-item,
-      .tl-item:nth-child(odd),
-      .tl-item:nth-child(even) {
-        width: 100%; left: 0;
-        text-align: left;
+      .tl-item, .tl-item:nth-child(odd), .tl-item:nth-child(even) {
+        width: 100%; left: 0; text-align: left;
         padding: 1rem 1rem 1rem 55px;
         transform: translateX(30px) rotateY(0deg);
       }
       .tl-item.visible { transform: translateX(0) rotateY(0deg) !important; }
-      .tl-dot,
-      .tl-item:nth-child(odd) .tl-dot,
-      .tl-item:nth-child(even) .tl-dot {
-        left: 11px; right: auto;
+      .tl-dot, .tl-item:nth-child(odd) .tl-dot, .tl-item:nth-child(even) .tl-dot {
+        left: 10px; right: auto;
       }
-      .date-pills { gap: 0.5rem; }
-      .venue-card { padding: 2rem; }
-      .float-decor { display: none; }
+      .date-rangoli { gap: 0.5rem; }
+      .venue-matka { padding: 2rem; }
+      .hero::before, .hero::after { display: none; }
+      .bride-frame-border { inset: -10px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Background Orbs -->
-  <div class="ambient-bg">
-    <div class="orb"></div><div class="orb"></div>
-    <div class="orb"></div><div class="orb"></div>
+  <!-- === MADHUBANI BORDER TOP === -->
+  <div class="madhubani-top"></div>
+
+  <!-- === MANGO LEAF TORAN === -->
+  <div class="toran-bar">
+    <div class="leaf-string">
+      <span class="leaf">🥭</span><span class="leaf">🍃</span>
+      <span class="leaf">🥭</span><span class="leaf">🍃</span>
+      <span class="leaf">🥭</span><span class="leaf">🍃</span>
+      <span class="leaf">🪔</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+      <span class="leaf">🍃</span><span class="leaf">🪔</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+      <span class="leaf">🍃</span><span class="leaf">🥭</span>
+    </div>
   </div>
 
-  <!-- Falling Petals -->
-  <div class="petals" id="petals"></div>
+  <!-- === FLOATING DIYAS === -->
+  <div class="floating-diyas" id="floatingDiyas"></div>
 
-  <!-- Floating Decorations -->
-  <div class="float-decor fd-1">🌺</div>
-  <div class="float-decor fd-2">✨</div>
-  <div class="float-decor fd-3">🪷</div>
-  <div class="float-decor fd-4">🪔</div>
-  <div class="float-decor fd-5">🌸</div>
-  <div class="float-decor fd-6">💫</div>
-
-  <!-- HERO -->
+  <!-- === HERO === -->
   <section class="hero" id="hero">
     <div class="hero-content">
-      <div class="mandala">🙏</div>
-      <p class="subtitle-top">You Are Cordially Invited To</p>
+      <div class="om-mandala">🙏</div>
+      <p class="hindi-blessing">॥ श्री गणेशाय नमः ॥</p>
+      <p class="subtitle-top">You Are Cordially Invited To The Wedding Of</p>
+
       <h1 class="couple-names">
         Anamika Singh
         <span class="amp">&</span>
         Jay Prakash
       </h1>
-      <p class="wedding-label">Wedding Celebrations</p>
-      <div class="date-pills">
-        <span class="date-pill">📅 May 1, 2026</span>
-        <span class="date-pill">📅 May 2, 2026</span>
-        <span class="date-pill">📅 May 3, 2026</span>
+      <p class="couple-hindi">अनामिका सिंह एवं जय प्रकाश</p>
+
+      <p class="wedding-tagline">Wedding Celebrations</p>
+
+      <div class="date-rangoli">
+        <span class="date-chip">🪔 May 1, 2026</span>
+        <span class="date-chip">🌺 May 2, 2026</span>
+        <span class="date-chip">💍 May 3, 2026</span>
       </div>
-      <p class="venue-hero">Hirpur, Jandaha, Vaishali — 844505</p>
-      <div class="scroll-arrow">⌄</div>
+
+      <p class="venue-hero-text">Hirpur, Jandaha, Vaishali — 844505</p>
+      <div class="scroll-diya">🪔</div>
     </div>
   </section>
 
-  <!-- THE BRIDE SECTION -->
+  <!-- === ARIPAN DIVIDER === -->
+  <div class="aripan-divider">🌸 ✿ 🌺 ✿ 🌸</div>
+
+  <!-- === THE BRIDE === -->
   <section class="bride-section" id="bride">
     <p class="section-label">• The Bride •</p>
-    <div class="bride-container" id="bride3d">
-      <div class="card-glow"></div>
-      <div class="bride-inner">
+    <div class="bride-frame" id="bride3d">
+      <div class="bride-frame-border"></div>
+      <div class="bride-img-wrap">
         <img src="bride.jpg" alt="The Bride - Anamika Singh" />
       </div>
     </div>
-    <h2 class="bride-caption">Anamika Singh</h2>
+    <h2 class="bride-name-label">Anamika Singh</h2>
+    <p class="bride-name-hindi">अनामिका सिंह</p>
   </section>
 
-  <!-- 3D INVITATION CARD -->
-  <section class="card-section" id="card">
+  <div class="aripan-divider">🪷 ✿ 🪔 ✿ 🪷</div>
 
+  <!-- === 3D INVITATION CARD === -->
+  <section class="card-section" id="card">
     <div class="card-3d-container" id="card3d">
-      <div class="card-glow"></div>
       <div class="card-3d-inner">
         <img src="invitation.jpg" alt="3D Pop-Up Wedding Invitation Card for Anamika Singh & Jay Prakash" />
       </div>
     </div>
-    <div class="card-reflection"></div>
   </section>
 
-  <!-- 3D TIMELINE -->
+  <div class="aripan-divider">🌺 ✿ 🌸 ✿ 🌺</div>
+
+  <!-- === EVENTS TIMELINE === -->
   <section class="timeline-section" id="timeline">
     <p class="section-label">• Event Schedule •</p>
     <h2 class="section-heading">Celebration Timeline</h2>
+    <p class="section-heading-hindi">उत्सव कार्यक्रम</p>
 
     <div class="timeline-3d">
+      <!-- Day 1 -->
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">🍃</div>
         <div class="tl-card">
-          <span class="day-tag tag-1">May 1 — Pre-Wedding</span>
+          <span class="day-ribbon ribbon-1">May 1 — Pre-Wedding</span>
           <h3>🎶 Mehndi & Dance Night</h3>
           <div class="tl-time">6:30 PM – 8:00 PM</div>
-          <p>Beautiful mehndi designs and vibrant dance performances to kick off the celebrations.</p>
+          <p>Beautiful mehndi designs and vibrant dance performances to kick off the celebrations. मेहंदी और डांस की रात!</p>
         </div>
       </div>
-
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">🎮</div>
         <div class="tl-card">
-          <span class="day-tag tag-1">May 1 — Games</span>
+          <span class="day-ribbon ribbon-1">May 1 — Games</span>
           <h3>🎮 Fun & Games Galore</h3>
           <div class="tl-time">All Evening</div>
           <p>Musical Chair • Tug of War • Balloon Burst Challenge • Truth & Dare • Treasure Hunt</p>
         </div>
       </div>
-
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">🎬</div>
         <div class="tl-card">
-          <span class="day-tag tag-1">May 1 — Movie Night</span>
+          <span class="day-ribbon ribbon-1">May 1 — Movie Night</span>
           <h3>🎬 Yeh Jawaani Hai Deewani</h3>
           <div class="tl-time">8:00 PM</div>
           <p>An outdoor movie screening of this beloved Bollywood classic under the stars!</p>
         </div>
       </div>
 
+      <!-- Day 2 -->
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">🙏</div>
         <div class="tl-card">
-          <span class="day-tag tag-2">May 2 — Rituals</span>
+          <span class="day-ribbon ribbon-2">May 2 — Rituals</span>
           <h3>🙏 Satyanarayan Pooja</h3>
           <div class="tl-time">3:00 PM</div>
-          <p>A sacred pooja to invoke divine blessings for the couple's new beginning together.</p>
+          <p>A sacred pooja to invoke divine blessings for the couple's new beginning. सत्यनारायण पूजा।</p>
         </div>
       </div>
-
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">🪘</div>
         <div class="tl-card">
-          <span class="day-tag tag-2">May 2 — Ceremony</span>
+          <span class="day-ribbon ribbon-2">May 2 — Ceremony</span>
           <h3>🪘 Gidhari Matkor</h3>
           <div class="tl-time">4:00 PM – 7:00 PM</div>
-          <p>Traditional ceremony with joyful drumming, earthen pot processions, and folk celebrations.</p>
+          <p>Traditional Bihari ceremony with joyful drumming, earthen pot processions, and folk celebrations. गिधारी मटकोर!</p>
         </div>
       </div>
-
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">💛</div>
         <div class="tl-card">
-          <span class="day-tag tag-2">May 2 — Haldi</span>
+          <span class="day-ribbon ribbon-2">May 2 — Haldi</span>
           <h3>💛 Haldi Ceremony</h3>
           <div class="tl-time">From 7:00 PM</div>
-          <p>The bride is adorned with turmeric paste by loved ones, amidst yellow & orange marigolds.</p>
+          <p>The bride is adorned with turmeric paste by loved ones, amidst yellow & orange marigolds. हल्दी की रस्म!</p>
         </div>
       </div>
 
+      <!-- Day 3 -->
       <div class="tl-item">
-        <div class="tl-dot"></div>
+        <div class="tl-dot">💍</div>
         <div class="tl-card">
-          <span class="day-tag tag-3">May 3 — The Big Day</span>
+          <span class="day-ribbon ribbon-3">May 3 — The Big Day</span>
           <h3>💒 Main Wedding & Jaimala</h3>
           <div class="tl-time">3:00 PM</div>
-          <p>The grand moment — garland exchange under a beautifully decorated mandap. Two souls unite forever.</p>
+          <p>The grand moment — garland exchange under a beautifully decorated mandap. Two souls unite forever! शादी और जयमाला! 🎊</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- VENUE -->
+  <div class="aripan-divider">🪔 ✿ 🌺 ✿ 🪔</div>
+
+  <!-- === VENUE === -->
   <section class="venue-section">
-    <div class="venue-card">
-      <div class="venue-icon">📍</div>
+    <div class="venue-matka">
+      <div class="venue-emoji">📍</div>
       <h2>Wedding Venue</h2>
+      <p class="venue-hindi">विवाह स्थल</p>
       <p>HIRPUR, JANDAHA, VAISHALI — 844505</p>
-      <div class="map-hint">Bihar, India</div>
+      <p class="state">🏛️ Bihar, India</p>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="footer-3d">
+  <!-- === FOOTER === -->
+  <div class="madhubani-footer-strip"></div>
+  <footer class="footer-bihar">
     <p class="closing">With Love & Blessings</p>
-    <p class="small">ANAMIKA SINGH & JAY PRAKASH • MAY 2026</p>
+    <p class="closing-hindi">प्रेम और आशीर्वाद के साथ</p>
+    <p class="small">ANAMIKA SINGH & JAY PRAKASH • MAY 2026 • VAISHALI, BIHAR</p>
   </footer>
+  <div class="madhubani-footer-strip"></div>
 
   <script>
-    // === Falling Petals ===
-    const petalsContainer = document.getElementById('petals');
-    const petalEmojis = ['🌸', '🌺', '✿', '❀', '🪷', '🌼', '💐'];
-    for (let i = 0; i < 30; i++) {
-      const p = document.createElement('div');
-      p.classList.add('petal');
-      p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
-      p.style.left = Math.random() * 100 + '%';
-      p.style.fontSize = (Math.random() * 1.2 + 0.6) + 'rem';
-      p.style.animationDuration = (Math.random() * 12 + 8) + 's';
-      p.style.animationDelay = (Math.random() * 15) + 's';
-      petalsContainer.appendChild(p);
+    // === Floating Diyas ===
+    const diyaContainer = document.getElementById('floatingDiyas');
+    const diyaEmojis = ['🪔', '🕯️', '✨', '🌺', '🪷'];
+    for (let i = 0; i < 18; i++) {
+      const d = document.createElement('div');
+      d.classList.add('diya-float');
+      d.textContent = diyaEmojis[Math.floor(Math.random() * diyaEmojis.length)];
+      d.style.left = Math.random() * 100 + '%';
+      d.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+      d.style.animationDuration = (Math.random() * 20 + 15) + 's';
+      d.style.animationDelay = (Math.random() * 20) + 's';
+      diyaContainer.appendChild(d);
     }
 
-    // === 3D Card Tilt on Mouse Move ===
+    // === 3D Card Tilt — Invitation ===
     const card3d = document.getElementById('card3d');
     const cardSection = document.querySelector('.card-section');
 
@@ -673,13 +842,13 @@
       const cy = rect.top + rect.height / 2;
       const dx = (e.clientX - cx) / (rect.width / 2);
       const dy = (e.clientY - cy) / (rect.height / 2);
-      const rotateX = -dy * 12;
-      const rotateY = dx * 12;
-      card3d.style.transform =
-        `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+      card3d.style.transform = `rotateX(${-dy * 10}deg) rotateY(${dx * 10}deg) translateZ(10px)`;
+    });
+    cardSection.addEventListener('mouseleave', () => {
+      card3d.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
     });
 
-    // === Bride Card Tilt on Mouse Move ===
+    // === 3D Card Tilt — Bride ===
     const bride3d = document.getElementById('bride3d');
     const brideSection = document.querySelector('.bride-section');
 
@@ -689,40 +858,27 @@
       const cy = rect.top + rect.height / 2;
       const dx = (e.clientX - cx) / (rect.width / 2);
       const dy = (e.clientY - cy) / (rect.height / 2);
-      const rotateX = -dy * 15;
-      const rotateY = dx * 15;
-      bride3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+      bride3d.style.transform = `rotateX(${-dy * 12}deg) rotateY(${dx * 12}deg) translateZ(15px)`;
     });
-
     brideSection.addEventListener('mouseleave', () => {
       bride3d.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
     });
 
-    cardSection.addEventListener('mouseleave', () => {
-      card3d.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
-    });
-
     // === Parallax Hero on Scroll ===
-    const hero = document.querySelector('.hero-content');
+    const heroContent = document.querySelector('.hero-content');
     window.addEventListener('scroll', () => {
-      const scrollY = window.scrollY;
-      const rate = scrollY * 0.3;
-      hero.style.transform = `translateY(${rate * 0.4}px) rotateX(${Math.min(scrollY * 0.02, 8)}deg) scale(${1 - scrollY * 0.0003})`;
-      hero.style.opacity = Math.max(1 - scrollY * 0.002, 0);
+      const s = window.scrollY;
+      heroContent.style.transform = `translateY(${s * 0.15}px) scale(${1 - s * 0.0002})`;
+      heroContent.style.opacity = Math.max(1 - s * 0.0015, 0);
     });
 
-    // === IntersectionObserver for Timeline 3D fly-in ===
+    // === Timeline Observer ===
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.tl-item').forEach(item => obs.observe(item));
-
-    // === Stagger animation for date pills ===
-    document.querySelectorAll('.date-pill').forEach((pill, i) => {
-      pill.style.animationDelay = (0.9 + i * 0.15) + 's';
-    });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.tl-item').forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
